@@ -19,7 +19,7 @@ combining useful productivity tools with AI assistance.
 
 ## 🛠️ Built With
 
--   Electron
+-   [Electron](https://www.electronjs.org)
 -   React
 -   Vite
 -   Tailwind CSS
