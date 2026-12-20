@@ -20,11 +20,11 @@ combining useful productivity tools with AI assistance.
 ## 🛠️ Built With
 
 -   [Electron](https://www.electronjs.org)
--   React
--   Vite
--   Tailwind CSS
--   Node.js
--   SQLite
+-   [React](https://react.dev)
+-   [Vite](https://vite.dev)
+-   [Tailwind CSS](https://tailwindcss.com)
+-   [Node.js](https://nodejs.org/en)
+-   [SQLite](https://www.sqlite.org)
 
 ## 📌 Roadmap
 
