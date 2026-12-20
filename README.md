@@ -6,7 +6,8 @@ easier.
 Inspired by Mahiru Shiina from *The Angel Next Door Spoils Me Rotten*,
 this project brings a warm and comfortable experience to your desktop,
 combining useful productivity tools with AI assistance.
-
+## Author
+   Dev @xff
 ## ✨ Features
 
 -   **AI Chat** -- Chat with an AI assistant.
@@ -40,10 +41,6 @@ combining useful productivity tools with AI assistance.
 ## 📂 Project Status
 
 Currently under development.
-
-## 📜 License
-
-To be determined.
 
 ------------------------------------------------------------------------
 
