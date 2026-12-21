@@ -1,9 +1,8 @@
-import { app, BrowserWindow } from 'electron'
-import { createRequire } from 'node:module'
+import { app, BrowserWindow, ipcMain } from 'electron'
+import os from 'node:os'
 import { fileURLToPath } from 'node:url'
 import path from 'node:path'
 
-const require = createRequire(import.meta.url)
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
 // The built directory structure
@@ -25,6 +24,24 @@ export const RENDERER_DIST = path.join(process.env.APP_ROOT, 'dist')
 process.env.VITE_PUBLIC = VITE_DEV_SERVER_URL ? path.join(process.env.APP_ROOT, 'public') : RENDERER_DIST
 
 let win: BrowserWindow | null
+let previousCpu = os.cpus()
+
+ipcMain.handle('system:stats', () => {
+  const current = os.cpus()
+  let idle = 0
+  let total = 0
+  current.forEach((cpu, index) => {
+    const old = previousCpu[index]
+    const before = old ? Object.values(old.times).reduce((sum, value) => sum + value, 0) : 0
+    const after = Object.values(cpu.times).reduce((sum, value) => sum + value, 0)
+    total += after - before
+    idle += cpu.times.idle - (old?.times.idle ?? 0)
+  })
+  previousCpu = current
+  const memoryTotal = os.totalmem()
+  const memoryUsed = memoryTotal - os.freemem()
+  return { cpu: total > 0 ? Math.round((1 - idle / total) * 100) : 0, memory: Math.round(memoryUsed / memoryTotal * 100), total: memoryTotal / (1024 * 1024 * 1024) }
+})
 
 function createWindow() {
   win = new BrowserWindow({

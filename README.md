@@ -1,46 +1,33 @@
 # Mahiru Desktop Assistant
 
-A simple and friendly desktop assistant designed to make everyday tasks
-easier.
+A warm, quiet desktop space for focus sessions, everyday tasks, quick notes, and a friendly offline chat companion.
 
-Inspired by Mahiru Shiina from *The Angel Next Door Spoils Me Rotten*,
-this project brings a warm and comfortable experience to your desktop,
-combining useful productivity tools with AI assistance.
-## Author
-   Dev @xff
-## ✨ Features
+## Features
 
--   **AI Chat** -- Chat with an AI assistant.
--   **Pomodoro Timer** -- Manage study and work sessions.
--   **To-do List** -- Keep track of daily tasks.
--   **Quick Notes** -- Save ideas and important information.
--   **System Monitor** -- View CPU, RAM, and disk usage.
--   **Notifications** -- Receive reminders and alerts.
--   **Customization** -- Change themes and application settings.
+- **Pomodoro focus timer** with start, pause, reset, and desktop completion notifications.
+- **To-do list** with task creation, completion, deletion, and progress tracking.
+- **Quick notes** saved automatically on this device.
+- **Assistant chat** with a small offline set of supportive responses. No AI provider is connected yet.
+- **System monitor** showing live CPU and memory use in the Electron desktop app.
+- **Light and evening themes** plus notification preferences.
 
-## 🛠️ Built With
+Tasks, notes, and theme preference are stored in the app's local browser profile. The CPU and memory panel requires the Electron app; it is hidden when running the web renderer without Electron.
 
--   [Electron](https://www.electronjs.org)
--   [React](https://react.dev)
--   [Vite](https://vite.dev)
--   [Tailwind CSS](https://tailwindcss.com)
--   [Node.js](https://nodejs.org/en)
--   [SQLite](https://www.sqlite.org)
+## Run locally
 
-## 📌 Roadmap
+```sh
+npm install
+npm run dev
+```
 
--   [ ] Set up the desktop application.
--   [ ] Build the main interface.
--   [ ] Add Pomodoro Timer.
--   [ ] Add To-do List and Notes.
--   [ ] Integrate AI Chat.
--   [ ] Add System Monitor.
--   [ ] Improve settings and customization.
--   [ ] Build the application.
+## Build
 
-## 📂 Project Status
+```sh
+npm run build
+```
 
-Currently under development.
+The build runs TypeScript and Vite before packaging with electron-builder. Packaging may need network access to download the matching Electron runtime.
 
-------------------------------------------------------------------------
+## Built with
 
+Electron, React, TypeScript, Vite, Tailwind CSS, and Lucide.
