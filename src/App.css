@@ -1,4 +1,4 @@
-﻿#root {
+#root {
   min-height: 100vh;
 }
 .app {
@@ -12,8 +12,30 @@
   --sub: #817471;
   display: flex;
   min-height: 100vh;
-  background: var(--bg);
+  position: relative;
+  isolation: isolate;
+  background: transparent;
   color: var(--ink);
+  transition: color 500ms ease;
+}
+.app::before,
+.app::after {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  background-position: center;
+  background-size: cover;
+  transition: opacity 700ms ease;
+  pointer-events: none;
+}
+.app::before {
+  background-image: linear-gradient(rgba(251, 249, 246, 0.48), rgba(251, 249, 246, 0.48)), url("/background/day.jpg");
+  opacity: 1;
+}
+.app::after {
+  background-image: linear-gradient(rgba(27, 25, 29, 0.42), rgba(27, 25, 29, 0.42)), url("/background/night.png");
+  opacity: 0;
 }
 .app.dark {
   --bg: #211f21;
@@ -25,10 +47,18 @@
   --soft: #3b3032;
   --sub: #b9aaad;
 }
+.app.dark::before {
+  opacity: 0;
+}
+.app.dark::after {
+  opacity: 1;
+}
 .sidebar {
   width: 238px;
   flex: none;
-  background: var(--paper);
+  background: color-mix(in srgb, var(--paper) 80%, transparent);
+  backdrop-filter: blur(14px);
+  transition: background-color 500ms ease, border-color 500ms ease, color 500ms ease;
   border-right: 1px solid var(--line);
   padding: 27px 17px 16px;
   display: flex;

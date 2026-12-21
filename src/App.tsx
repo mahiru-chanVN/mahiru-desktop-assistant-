@@ -42,7 +42,7 @@ const greeting = () => {
 };
 const initialTasks: Task[] = [
   { id: 1, title: "Review project notes", done: true, time: "9:00 AM" },
-  { id: 2, title: "Finish todayâ€™s reading", done: false, time: "11:30 AM" },
+  { id: 2, title: "Finish today's reading", done: false, time: "11:30 AM" },
   { id: 3, title: "Take a little break", done: false, time: "2:00 PM" },
 ];
 
@@ -54,7 +54,7 @@ function App() {
   const [notes, setNotes] = useState(() =>
     read(
       "mahiru-notes",
-      "A little reminder: progress is still progress, even when itâ€™s slow.",
+      "A little reminder: progress is still progress, even when it's slow.",
     ),
   );
   const [dark, setDark] = useState(() => read("mahiru-dark", false));
@@ -63,7 +63,7 @@ function App() {
   const [chat, setChat] = useState<Message[]>([
     {
       role: "assistant",
-      text: "Hi there! Iâ€™m here with you. Whatâ€™s on your mind today?",
+      text: "Hi there! I’m here with you. What’s on your mind today?",
     },
   ]);
   const [draft, setDraft] = useState("");
@@ -155,10 +155,10 @@ function App() {
       {
         role: "assistant",
         text: /tired|break|stress/i.test(text)
-          ? "Youâ€™ve been doing your best. Maybe take a slow breath and a short break? Iâ€™ll be right here when youâ€™re ready."
+          ? "You have been doing your best. Maybe take a slow breath and a short break? It will be right here when you are ready."
           : /task|todo|work|study/i.test(text)
             ? "One small step at a time. Pick the easiest next action, and we can work through it together."
-            : "Iâ€™m glad you told me. Would you like to write that down in your notes, or talk through it a little more?",
+            : "I'm glad you told me. Would you like to write that down in your notes, or talk through it a little more?",
       },
     ]);
     setDraft("");
@@ -167,7 +167,7 @@ function App() {
     if ("Notification" in window && Notification.permission === "default")
       Notification.requestPermission();
     setNotice(
-      "Reminders are ready. Iâ€™ll let you know when your focus session ends.",
+      "Reminders are ready. I will let you know when your focus session ends.",
     );
   };
 
@@ -222,7 +222,7 @@ function App() {
             </div>
             <strong>A gentle reminder</strong>
             <p>
-              You donâ€™t have to do it all today. Just the next little thing.
+              You don't have to do it all today. Just the next little thing.
             </p>
           </div>
           <button className="nav-item" onClick={() => setTab("Settings")}>
@@ -264,20 +264,20 @@ function App() {
               <div className="welcome">
                 <div>
                   <div className="eyebrow">
-                    {dateLabel.toUpperCase()} <span>Â·</span> A FRESH START
+                    {dateLabel.toUpperCase()} <span>/</span> A FRESH START
                   </div>
                   <h1>
-                    {greeting()}, Mahiru Dev <span className="wave">âœ³</span>
+                    {greeting()}, Mahiru Dev <span className="wave">:3</span>
                   </h1>
-                  <p>Letâ€™s make today a little lighter, one thing at a time.</p>
+                  <p>Let's make today a little lighter, one thing at a time.</p>
                 </div>
                 <div className="welcome-art">
                   <div className="sun-disc">
                     <Sun size={42} />
                   </div>
-                  <span className="art-spark s1">âœ³</span>
-                  <span className="art-spark s2">Â·</span>
-                  <span className="art-cloud">â˜</span>
+                  <span className="art-spark s1">✳</span>
+                  <span className="art-spark s2">·</span>
+                  <span className="art-cloud">☁</span>
                 </div>
               </div>
               <div className="section-heading">
@@ -330,8 +330,8 @@ function App() {
                     </div>
                     <div className="timer-copy">
                       <div className="focus-quote">
-                        â€œAlmost everything will work again if you unplug it for
-                        a few minutes, including you.â€
+                        Almost everything will work again if you unplug it for
+                        a few minutes, including you.”
                       </div>
                       <div className="timer-controls">
                         <button
@@ -376,7 +376,7 @@ function App() {
                         <ListTodo size={17} />
                       </div>
                       <div>
-                        <h3>Todayâ€™s little things</h3>
+                        <h3>Today's little things</h3>
                         <span>
                           {completed} of {tasks.length} finished
                         </span>
@@ -455,7 +455,7 @@ function App() {
                   <textarea
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
-                    placeholder="Write yourself a little noteâ€¦"
+                    placeholder="Write yourself a little note…"
                   />
                   <div className="note-footer">
                     <span>
@@ -498,7 +498,7 @@ function App() {
                           <Activity size={14} /> MEMORY
                         </span>
                         <strong>
-                          {system.memory ? `${system.memory}%` : "â€”"}
+                          {system.memory ? `${system.memory}%` : "—"}
                         </strong>
                       </div>
                       <div className="stat-bar mem">
@@ -514,7 +514,7 @@ function App() {
                 </section>
               </div>
               <div className="bottom-note">
-                <span>âœ¿</span> Thereâ€™s no rush. Youâ€™re right where you need to
+                <span>❀</span> There is no rush. You are right where you need to
                 be.
               </div>
             </>
@@ -540,7 +540,7 @@ function App() {
                 </div>
                 <h2>
                   {running
-                    ? "Youâ€™re doing lovely work."
+                    ? "You’re doing lovely work."
                     : "Ready to settle in?"}
                 </h2>
                 <p>25 minutes of focus, then a well-earned little break.</p>
@@ -576,7 +576,7 @@ function App() {
                     value={newTask}
                     onChange={(e) => setNewTask(e.target.value)}
                     onKeyDown={(e) => e.key === "Enter" && addTask()}
-                    placeholder="Whatâ€™s one thing youâ€™d like to do?"
+                    placeholder="What's one thing you'd like to do?"
                   />
                   <button className="primary-button" onClick={addTask}>
                     <Plus size={16} /> Add task
@@ -616,7 +616,7 @@ function App() {
                 </div>
                 {tasks.length === 0 && (
                   <div className="empty">
-                    A clear page. Add a little thing whenever youâ€™re ready.
+                    A clear page. Add a little thing whenever you are ready.
                   </div>
                 )}
               </section>
@@ -639,7 +639,7 @@ function App() {
                 <textarea
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  placeholder="Start writingâ€¦"
+                  placeholder="Start writing…"
                 />
               </section>
             </div>
@@ -667,7 +667,7 @@ function App() {
                     value={draft}
                     onChange={(e) => setDraft(e.target.value)}
                     onKeyDown={(e) => e.key === "Enter" && send()}
-                    placeholder="Tell me whatâ€™s on your mindâ€¦"
+                    placeholder="Tell me what’s on your mind…"
                   />
                   <button className="primary-button" onClick={send}>
                     <Send size={15} /> Send

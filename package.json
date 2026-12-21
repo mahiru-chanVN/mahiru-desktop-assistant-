@@ -1,5 +1,5 @@
 {
-  "name": "mahiru-desktop-assistant---template-react-ts",
+  "name": "mahiru-desktop-assistant",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -34,3 +34,4 @@
   },
   "main": "dist-electron/main.js"
 }
+

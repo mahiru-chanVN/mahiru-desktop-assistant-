@@ -1,9 +1,9 @@
 // @see - https://www.electron.build/configuration/configuration
 {
   "$schema": "https://raw.githubusercontent.com/electron-userland/electron-builder/master/packages/app-builder-lib/scheme.json",
-  "appId": "YourAppID",
+  "appId": "com.mahiru.desktopassistant",
   "asar": true,
-  "productName": "YourAppName",
+  "productName": "Mahiru Desktop Assistant",
   "directories": {
     "output": "release/${version}"
   },
@@ -41,3 +41,4 @@
     "artifactName": "${productName}-Linux-${version}.${ext}"
   }
 }
+
