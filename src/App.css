@@ -1,4 +1,4 @@
-#root {
+﻿#root {
   min-height: 100vh;
 }
 .app {
@@ -129,8 +129,8 @@
 }
 .nav-label,
 .eyebrow {
-  font-size: 9px;
-  font-weight: 700;
+  font-size: 15px;
+  font-weight: 1000;
   letter-spacing: 1.25px;
   color: #b3a6a0;
 }
