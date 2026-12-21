@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+release/0.0.0/builder-debug.yml
+release/0.0.0/builder-debug.yml
+/release
