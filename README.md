@@ -30,4 +30,4 @@ The build runs TypeScript and Vite before packaging with electron-builder. Packa
 
 ## Built with
 
-Electron, React, TypeScript, Vite, Tailwind CSS, and Lucide.
+Electron, AnimeJS, React, TypeScript, Vite, Tailwind CSS, and Lucide.
